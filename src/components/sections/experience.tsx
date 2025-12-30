@@ -16,13 +16,13 @@ const TimelineItem = ({
   period: string;
   details?: string[];
 }) => (
-  <div className="relative pl-12">
+  <div className="relative pl-16">
     <div className="absolute left-0 top-0 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground">
       {icon}
     </div>
     <div className="absolute left-6 top-12 h-full w-px bg-border"></div>
     <div className="pb-12">
-      <div className="mb-1">
+      <div className="mb-2">
         <h3 className="font-headline text-xl font-semibold">{title}</h3>
         <p className="text-md text-muted-foreground">{subtitle}</p>
         <p className="text-sm text-muted-foreground">{period}</p>
