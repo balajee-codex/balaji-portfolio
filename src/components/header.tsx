@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Menu, X, Feather } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const navItems = [
   { name: "About", href: "#about" },
@@ -58,32 +59,35 @@ export function Header() {
           <Feather className="h-6 w-6 text-primary" />
           <span className="font-headline">Persona Canvas</span>
         </Link>
-        <nav className="hidden items-center gap-6 md:flex">
-          {navItems.map((item) => (
-            <Link
-              key={item.name}
-              href={item.href}
-              onClick={() => setIsOpen(false)}
-              className={cn(
-                "text-sm font-medium transition-colors hover:text-primary",
-                activeSection === item.href.substring(1)
-                  ? "text-primary"
-                  : "text-muted-foreground"
-              )}
-            >
-              {item.name}
-            </Link>
-          ))}
-        </nav>
-        <div className="md:hidden">
-          <Button variant="ghost" size="icon" onClick={() => setIsOpen(!isOpen)}>
-            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            <span className="sr-only">Toggle menu</span>
-          </Button>
+        <div className="flex items-center gap-2">
+            <nav className="hidden items-center gap-6 md:flex">
+            {navItems.map((item) => (
+                <Link
+                key={item.name}
+                href={item.href}
+                onClick={() => setIsOpen(false)}
+                className={cn(
+                    "text-sm font-medium transition-colors hover:text-primary",
+                    activeSection === item.href.substring(1)
+                    ? "text-primary"
+                    : "text-muted-foreground"
+                )}
+                >
+                {item.name}
+                </Link>
+            ))}
+            </nav>
+            <ThemeToggle />
+            <div className="md:hidden">
+            <Button variant="ghost" size="icon" onClick={() => setIsOpen(!isOpen)}>
+                {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+                <span className="sr-only">Toggle menu</span>
+            </Button>
+            </div>
         </div>
       </div>
       {isOpen && (
-        <div className="md:hidden">
+        <div className="md:hidden bg-background/95">
           <nav className="flex flex-col gap-4 p-4">
             {navItems.map((item) => (
               <Link
