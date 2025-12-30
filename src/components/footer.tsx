@@ -6,8 +6,7 @@ import { contact } from '@/lib/data';
 export function Footer() {
   return (
     <footer className="bg-muted text-muted-foreground py-6">
-      <div className="container mx-auto flex flex-col items-center justify-between gap-4 px-4 text-sm md:flex-row md:px-6">
-        <p>© {new Date().getFullYear()} Persona Canvas. All rights reserved.</p>
+      <div className="container mx-auto flex flex-col items-center justify-center gap-4 px-4 text-sm md:flex-row md:px-6">
         <div className="flex items-center gap-4">
           {contact.github && (
             <Link href={contact.github} target="_blank" rel="noopener noreferrer">
