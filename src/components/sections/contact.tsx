@@ -1,7 +1,6 @@
 
 import { contact } from '@/lib/data';
 import { Mail, Phone, Linkedin, Github, MapPin } from 'lucide-react';
-import { ContactForm } from '@/components/contact-form';
 import { SectionWrapper } from '@/components/section-wrapper';
 import Link from 'next/link';
 
@@ -21,10 +20,10 @@ export function Contact() {
           Get In Touch
         </h2>
       </div>
-      <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
+      <div className="grid grid-cols-1 max-w-lg mx-auto">
         <div>
-          <h3 className="text-2xl font-semibold font-headline mb-6">Contact Information</h3>
-          <p className="text-muted-foreground mb-6">
+          <h3 className="text-2xl font-semibold font-headline mb-6 text-center">Contact Information</h3>
+          <p className="text-muted-foreground mb-6 text-center">
             Feel free to reach out to me for any inquiries or opportunities.
           </p>
           <div className="space-y-4">
@@ -37,10 +36,6 @@ export function Contact() {
               </div>
             ))}
           </div>
-        </div>
-        <div>
-          <h3 className="text-2xl font-semibold font-headline mb-6">Send Me a Message</h3>
-          <ContactForm />
         </div>
       </div>
     </SectionWrapper>

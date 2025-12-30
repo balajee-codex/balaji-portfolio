@@ -47,15 +47,15 @@ export function Hero() {
                 <h1 className="text-4xl font-headline font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
                     {heroData.name}
                 </h1>
-                <h2 className="mt-3 text-2xl font-semibold sm:text-3xl md:text-4xl font-headline">
-                    <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent border-r-2 border-accent animate-pulse">{text}</span>
+                <h2 className="mt-3 text-2xl font-semibold sm:text-3xl md:text-4xl font-headline bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">
+                    <span className="border-r-2 border-accent animate-pulse">{text}</span>
                 </h2>
                 <p className="mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl">
                     {heroData.intro}
                 </p>
                 <div className="mt-10 flex flex-col sm:flex-row gap-4">
                     <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
-                        <a href="/resume.pdf" download>
+                        <a href="https://drive.google.com/file/d/1IAkiJ9bNfTLYgJE6CPATC4_qsnuK6KSz/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
                             <Download className="mr-2" /> Download Resume
                         </a>
                     </Button>
