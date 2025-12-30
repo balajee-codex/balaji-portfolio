@@ -83,4 +83,27 @@
     @apply bg-background text-foreground;
     scroll-behavior: smooth;
   }
+  
+  .light-gradient-bg {
+    background: linear-gradient(-45deg, hsl(var(--primary)/0.1), hsl(var(--background)), hsl(var(--accent)/0.1), hsl(var(--secondary)));
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+  }
+
+  .dark .light-gradient-bg {
+    background: none;
+    animation: none;
+  }
+}
+
+@keyframes gradient {
+	0% {
+		background-position: 0% 50%;
+	}
+	50% {
+		background-position: 100% 50%;
+	}
+	100% {
+		background-position: 0% 50%;
+	}
 }
