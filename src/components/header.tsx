@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, Feather } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -55,9 +55,14 @@ export function Header() {
       )}
     >
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
-        <Link href="/" className="flex items-center gap-2 font-bold text-lg">
-          <Feather className="h-6 w-6 text-primary" />
-          <span className="font-headline">Persona Canvas</span>
+        <Link href="/" className="flex items-center gap-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-lg">
+                BK
+            </div>
+            <div className="hidden sm:flex flex-col text-sm">
+                <span className="font-bold font-headline text-foreground">Balaji Kanagarasu</span>
+                <span className="text-xs text-muted-foreground">Full Stack Engineer</span>
+            </div>
         </Link>
         <div className="flex items-center gap-2">
             <nav className="hidden items-center gap-6 md:flex">
