@@ -64,7 +64,7 @@ export function Hero() {
                 </p>
                 <div className="mt-10 flex flex-col sm:flex-row gap-4">
                     <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
-                        <a href="https://drive.google.com/file/d/1IAkiJ9bNfTLYgJE6CPATC4_qsnuK6KSz/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+                        <a href="https://docs.google.com/document/d/19DvIMddsGWbIHu_OiLh4ka68aWn1wiN4Je8lQr_z3w0/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
                             <Download className="mr-2" /> Download Resume
                         </a>
                     </Button>
