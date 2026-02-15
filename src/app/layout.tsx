@@ -5,7 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
-  title: 'Persona Canvas | Balaji Kanagarasu',
+  title: 'Balaji Kanagarasu',
   description: 'Personal portfolio of Balaji Kanagarasu, a Full Stack Engineer.',
 };
 

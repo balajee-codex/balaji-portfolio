@@ -1,12 +1,11 @@
-
 "use client";
 
-import { useState, useEffect } from "react";
-import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { Menu, X } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 
 const navItems = [
   { name: "About", href: "#about" },
@@ -51,44 +50,58 @@ export function Header() {
     <header
       className={cn(
         "sticky top-0 z-50 w-full transition-all duration-300",
-        scrolled ? "bg-background/80 shadow-md backdrop-blur-sm" : "bg-transparent"
+        scrolled
+          ? "bg-background/80 shadow-md backdrop-blur-sm"
+          : "bg-transparent"
       )}
     >
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
         <Link href="/" className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">
                 BK
-            </div>
-            <div className="hidden sm:flex flex-col text-sm">
-                <span className="font-bold font-headline text-foreground">Balaji Kanagarasu</span>
-                <span className="text-xs text-muted-foreground">Full Stack Engineer</span>
-            </div>
+          </div>
+          <div className="hidden sm:flex flex-col text-sm">
+            <span className="font-bold font-headline text-foreground">
+              Balaji Kanagarasu
+            </span>
+            <span className="text-xs text-muted-foreground">
+              Full Stack Engineer
+            </span>
+          </div>
         </Link>
         <div className="flex items-center gap-2">
-            <nav className="hidden items-center gap-6 md:flex">
+          <nav className="hidden items-center gap-6 md:flex">
             {navItems.map((item) => (
-                <Link
+              <Link
                 key={item.name}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
                 className={cn(
-                    "text-sm font-medium transition-colors hover:text-primary",
-                    activeSection === item.href.substring(1)
+                  "text-sm font-medium transition-colors hover:text-primary",
+                  activeSection === item.href.substring(1)
                     ? "text-primary"
                     : "text-muted-foreground"
                 )}
-                >
+              >
                 {item.name}
-                </Link>
+              </Link>
             ))}
-            </nav>
-            <ThemeToggle />
-            <div className="md:hidden">
-            <Button variant="ghost" size="icon" onClick={() => setIsOpen(!isOpen)}>
-                {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-                <span className="sr-only">Toggle menu</span>
+          </nav>
+          <ThemeToggle />
+          <div className="md:hidden">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setIsOpen(!isOpen)}
+            >
+              {isOpen ? (
+                <X className="h-6 w-6" />
+              ) : (
+                <Menu className="h-6 w-6" />
+              )}
+              <span className="sr-only">Toggle menu</span>
             </Button>
-            </div>
+          </div>
         </div>
       </div>
       {isOpen && (
@@ -100,11 +113,11 @@ export function Header() {
                 href={item.href}
                 onClick={() => setIsOpen(false)}
                 className={cn(
-                    "text-sm font-medium transition-colors hover:text-primary",
-                    activeSection === item.href.substring(1)
-                      ? "text-primary"
-                      : "text-muted-foreground"
-                  )}
+                  "text-sm font-medium transition-colors hover:text-primary",
+                  activeSection === item.href.substring(1)
+                    ? "text-primary"
+                    : "text-muted-foreground"
+                )}
               >
                 {item.name}
               </Link>
