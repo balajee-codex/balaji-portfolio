@@ -9,7 +9,7 @@
     {
       "id": "project-2",
       "description": "College management system interface",
-      "imageUrl": "https://images.unsplash.com/photo-1634807010323-4309f645e5a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxpbnRlcmZhY2UlMjBkYXNoYm9hcmR8ZW58MHx8fHwxNzY3MDk5ODgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1080&q=80",
       "imageHint": "interface dashboard"
     },
     {
@@ -23,6 +23,18 @@
       "description": "Warehouse management system UI",
       "imageUrl": "https://images.unsplash.com/photo-1720036236632-fdb6211cf317?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3YXJlaG91c2UlMjBkYXRhfGVufDB8fHx8MTc2NzA5OTg4NHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "warehouse data"
+    },
+    {
+      "id": "project-5",
+      "description": "AI-powered newsroom editorial platform",
+      "imageUrl": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1080&q=80",
+      "imageHint": "digital newsroom"
+    },
+    {
+      "id": "project-6",
+      "description": "Government services accelerator platform",
+      "imageUrl": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1080&q=80",
+      "imageHint": "modern government architecture"
     }
   ]
 }

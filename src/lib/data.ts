@@ -1,13 +1,12 @@
-
 export const heroData = {
   name: "Balaji Kanagarasu",
   role: "Full Stack Engineer",
   location: "Chennai, Tamil Nadu, India",
   intro:
-    "Full Stack Engineer with 3+ years of experience building scalable, high-performance web applications across logistics, telecom, education, and warehouse management domains.",
+    "Full Stack Engineer with 3.8+ years of experience building scalable, high-performance web applications across logistics, telecom, education, and warehouse management domains.",
 };
 
-export const aboutText = `Full Stack Engineer with 3+ years of proven expertise designing, developing, and maintaining scalable web applications across logistics, telecom, education, and warehouse management domains. Proficient in JavaScript, TypeScript, React.js, Node.js, MongoDB, and AWS services with strong mastery of microservices architecture, state management, and responsive UI development. Consistently deliver high-performance solutions optimizing application efficiency, data accuracy, and automation across cross-functional, agile teams.`;
+export const aboutText = `Full-Stack Developer with 3.8+ years of experience delivering scalable end-to-end web applications across React.js, TypeScript, Node.js, Express.js, MongoDB, PostgreSQL, and AWS. Proven success building microservices, real-time event-driven systems, high-throughput ETL pipelines, and agentic AI workflows on AWS Bedrock. Recognized for improving application load times by 25% and maintaining 99.9% production uptime.`;
 
 export const skills = [
   {
@@ -39,19 +38,35 @@ export const skills = [
       "Node.js",
       "Express.js",
       "REST APIs",
-      "Microservices",
+      "Microservices Architecture",
+      "Authentication & Authorization",
+      "JWT",
+      "OAuth2",
+      "Role-Based Access Control (RBAC)",
+      "Socket.io",
       "BullMQ",
       "Node Cron",
-      "Socket.io",
+      "Asynchronous Programming",
+      "Python",
     ],
   },
   {
     category: "Databases",
-    items: ["MongoDB", "MySQL", "DynamoDB"],
+    items: ["MongoDB", "MySQL", "DynamoDB", "PostgreSQL", "Redis"],
   },
   {
     category: "Cloud & DevOps",
-    items: ["AWS (S3, DynamoDB, CloudWatch)", "Docker", "Docker Desktop"],
+    items: [
+      "AWS Bedrock",
+      "AWS Bedrock AgentCore",
+      "AWS Cognito",
+      "AWS API Gateway",
+      "AWS Lambda",
+      "AWS S3",
+      "AWS CloudWatch",
+      "Docker",
+      "Docker Desktop",
+    ],
   },
   {
     category: "Data Processing",
@@ -67,7 +82,7 @@ export const skills = [
   },
   {
     category: "AI Tools",
-    items: ["Cursor AI", "Lovable AI", "ChatGPT", "Gemini"],
+    items: ["Claude AI", "Cursor AI", "Lovable AI", "ChatGPT", "Gemini"],
   },
   {
     category: "Linux & Command Line",
@@ -87,8 +102,49 @@ export const skills = [
 
 export const projects = [
   {
+    id: "project-5",
+    title: "Smart Editorial Operations – AI Newsroom Content Platform",
+    role: "Senior Engineer",
+    period: "March 2026 – May 2026",
+    description:
+      "Built end-to-end editorial search and video clipping workflows combining a React.js/TypeScript UI with Claude AI agents on AWS Bedrock AgentCore. Implemented parallel payload execution and lean data contracts to maximize agent throughput and response accuracy.",
+    tech: [
+      "React.js",
+      "TypeScript",
+      "Tailwind",
+      "AWS Bedrock AgentCore",
+      "Strands Framework",
+      "Claude AI",
+      "Amazon Media Lake",
+      "Python",
+    ],
+    github: "",
+    live: "",
+  },
+  {
+    id: "project-6",
+    title: "GovMod – Government Services Accelerator Platform",
+    role: "Senior Engineer",
+    period: "May 2026 – Sep 2026",
+    description:
+      "Developed mobile-first citizen service workflows in React.js and TypeScript backed by serverless AWS API Gateway, Lambda, and DynamoDB services. Contributed to a reusable plug-in architecture and AWS Bedrock-assisted Admin Portal enabling 80% code reuse across government service verticals.",
+    tech: [
+      "React.js",
+      "TypeScript",
+      "Tailwind",
+      "AWS Bedrock",
+      "Amazon Cognito",
+      "DynamoDB",
+      "API Gateway",
+      "AWS Lambda",
+      "Python",
+    ],
+    github: "",
+    live: "",
+  },
+  {
     id: "project-1",
-    title: "AMD Telecom Platform – Digital Marketing & Automation",
+    title: "Digital Marketing & Automation",
     role: "Full Stack Engineer",
     period: "Dec 2024 – Dec 2025",
     description:
@@ -107,7 +163,7 @@ export const projects = [
   },
   {
     id: "project-2",
-    title: "CAMU – College Management System",
+    title: "College Management System",
     role: "React JS Developer",
     period: "Jan 2024 – Jul 2024",
     description:
@@ -118,7 +174,7 @@ export const projects = [
   },
   {
     id: "project-3",
-    title: "Trames – Shipping Management Platform",
+    title: "Shipping Management Platform",
     role: "Backend Developer",
     period: "Nov 2022 – Dec 2023 & Aug 2024 – Nov 2024",
     description:
@@ -137,7 +193,7 @@ export const projects = [
   },
   {
     id: "project-4",
-    title: "Adilas Tech – Blue Yonder JDA WMS",
+    title: "warehouse management system",
     role: "Frontend Developer",
     period: "Oct 2025 – Dec 2025",
     description:
@@ -157,43 +213,25 @@ export const projects = [
 
 export const experience = [
   {
-    title: "Full Stack Engineer",
-    company: "AMD Telecom Platform – Digital Marketing & Automation",
-    period: "Dec 2024 – Dec 2025",
+    title: "Senior Engineer (Client: Presidio)",
+    company: "Openstellar Global Tech & Intelligence Pvt. Ltd.",
+    period: "Mar 2026 – Sep 2026",
     details: [
-      "Architected and deployed microservices infrastructure for campaign management.",
-      "Engineered responsive UIs with React.js, MUI, Tailwind, SCSS and advanced form handling.",
-      "Implemented BullMQ queues and Node.js cron, reducing job time by 45% and achieving 99.8% uptime.",
+      "Developed full-stack features with React.js, TypeScript, and AWS Bedrock AgentCore/Strands Framework to power conversational newsroom search, summarization, and video clip extraction.",
+      "Engineered responsive React.js citizen portals and contributed to a plug-in-based platform architecture achieving 80% code reuse across DMV, Tax, and Social Services workflows.",
+      "Improved AI response accuracy and cut inference latency by optimizing prompt designs, pruning redundant payload fields, and applying multithreading in existing Python scripts.",
+      "Supported an AI-assisted Admin Portal built on AWS Bedrock, Amazon Cognito, API Gateway, DynamoDB, and Lambda to auto-generate service UIs and connectors.",
     ],
   },
   {
-    title: "React JS Developer",
-    company: "CAMU – College Management System",
-    period: "Jan 2024 – Jul 2024",
+    title: "Executive Software Engineer",
+    company: "Soft Suave Technologies",
+    period: "Oct 2022 – Jan 2026",
     details: [
-      "Optimized Redux architecture and rendering to improve load time by 38%.",
-      "Built reusable component library for 30+ UI patterns and responsive layouts.",
-      "Implemented role-based auth and collaborated via Redmine to deliver sprints on time.",
-    ],
-  },
-  {
-    title: "Backend Developer",
-    company: "Trames – Shipping Management Platform",
-    period: "Nov 2022 – Dec 2023 & Aug 2024 – Nov 2024",
-    details: [
-      "Built Puppeteer/Cheerio scraping for 15+ external tracking platforms.",
-      "Improved data accuracy from 78% to 92% and reduced processing time by 40%.",
-      "Implemented Redis caching and cron-based ETL pipelines for 50k+ monthly shipments.",
-    ],
-  },
-  {
-    title: "Frontend Developer",
-    company: "Adilas Tech – Blue Yonder JDA WMS",
-    period: "Oct 2025 – Dec 2025",
-    details: [
-      "Delivered AI-assisted UIs using React, MUI, Tailwind, cutting feature dev time by 50%.",
-      "Built complex data tables with TanStack Table & React Query for 10k+ row datasets.",
-      "Implemented robust form validation and responsive layouts across 8+ breakpoints.",
+      "Engineered end-to-end web applications using React.js, Node.js, Express.js, and MongoDB/SQL databases, sustaining 99.9% production uptime across client deployments.",
+      "Optimized full-stack performance across database queries, API payloads, and React rendering lifecycles, reducing application load times by 25%.",
+      "Implemented JWT, OAuth2, and RBAC security architectures alongside microservices and asynchronous job queues for scalable enterprise workflows.",
+      "Built an HR Performance Management System (PMS) with automated report generation, authored unit tests in Jest and Vitest, and mentored junior engineers in Agile sprints.",
     ],
   },
 ];
@@ -220,6 +258,6 @@ export const contact = {
   email: "ipsbalajee@gmail.com",
   phone: "+91 9787260164",
   linkedin: "https://www.linkedin.com/in/balaji-kanagarasu-b15968239",
-  github: "https://github.com/Balaji-Kanagarasu",
+  github: "https://github.com/balajee-codex",
   location: "Chennai, Tamil Nadu, India",
 };

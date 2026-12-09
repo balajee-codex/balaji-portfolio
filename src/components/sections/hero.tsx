@@ -69,7 +69,8 @@ export function Hero() {
               className="bg-primary hover:bg-primary/90 text-primary-foreground"
             >
               <a
-                href="https://drive.google.com/uc?export=download&id=1WPp1SJIfKaHyCCYuKXKcF5juixdV2c6s"
+                href="https://drive.google.com/uc?export=download&id=1jYAD7aUq1JccFaNbm6oisC4EcawOQqRm"
+                // href="https://docs.google.com/document/d/1jYAD7aUq1JccFaNbm6oisC4EcawOQqRm/edit?usp=drive_link&ouid=101863535340753320427&rtpof=true&sd=true"
                 target="_blank"
                 rel="noopener noreferrer"
               >
