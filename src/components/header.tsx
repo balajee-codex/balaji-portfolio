@@ -37,14 +37,42 @@ export function Header() {
           }
         });
       },
-      { rootMargin: "-50% 0px -50% 0px" }
+      { rootMargin: "-50% 0px -50% 0px" },
     );
 
     const sections = document.querySelectorAll("section[id]");
     sections.forEach((section) => observer.observe(section));
 
-    return () => sections.forEach((section) => observer.unobserve(section));
+    return () => observer.disconnect();
   }, []);
+
+  // Handle section navigation
+  const handleNavigation = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
+    e.preventDefault();
+
+    const sectionId = href.substring(1);
+    const targetSection = document.getElementById(sectionId);
+
+    if (!targetSection) return;
+
+    // Scroll to section every time, even if hash is unchanged
+    targetSection.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+
+    // Update URL without triggering navigation
+    window.history.replaceState(null, "", href);
+
+    // Update active section immediately
+    setActiveSection(sectionId);
+
+    // Close mobile menu
+    setIsOpen(false);
+  };
 
   return (
     <header
@@ -52,13 +80,13 @@ export function Header() {
         "sticky top-0 z-50 w-full transition-all duration-300",
         scrolled
           ? "bg-background/80 shadow-md backdrop-blur-sm"
-          : "bg-transparent"
+          : "bg-transparent",
       )}
     >
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
         <Link href="/" className="flex items-center gap-2">
           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">
-                BK
+            BK
           </div>
           <div className="hidden sm:flex flex-col text-sm">
             <span className="font-bold font-headline text-foreground">
@@ -72,19 +100,19 @@ export function Header() {
         <div className="flex items-center gap-2">
           <nav className="hidden items-center gap-6 md:flex">
             {navItems.map((item) => (
-              <Link
+              <a
                 key={item.name}
                 href={item.href}
-                onClick={() => setIsOpen(false)}
+                onClick={(e) => handleNavigation(e, item.href)}
                 className={cn(
                   "text-sm font-medium transition-colors hover:text-primary",
                   activeSection === item.href.substring(1)
                     ? "text-primary"
-                    : "text-muted-foreground"
+                    : "text-muted-foreground",
                 )}
               >
                 {item.name}
-              </Link>
+              </a>
             ))}
           </nav>
           <ThemeToggle />
@@ -108,19 +136,19 @@ export function Header() {
         <div className="md:hidden bg-background/95">
           <nav className="flex flex-col gap-4 p-4">
             {navItems.map((item) => (
-              <Link
+              <a
                 key={item.name}
                 href={item.href}
-                onClick={() => setIsOpen(false)}
+                onClick={(e) => handleNavigation(e, item.href)}
                 className={cn(
                   "text-sm font-medium transition-colors hover:text-primary",
                   activeSection === item.href.substring(1)
                     ? "text-primary"
-                    : "text-muted-foreground"
+                    : "text-muted-foreground",
                 )}
               >
                 {item.name}
-              </Link>
+              </a>
             ))}
           </nav>
         </div>
