@@ -1,262 +1,326 @@
+export type ProjectCategory = "AI" | "Full-Stack" | "Backend" | "Frontend";
+
+export interface Project {
+  id: string;
+  title: string;
+  company: string;
+  role: string;
+  period: string;
+  categories: ProjectCategory[];
+  description: string;
+  highlights: string[];
+  tech: string[];
+}
+
 export const heroData = {
   name: "Balaji Kanagarasu",
-  role: "Full Stack Engineer",
+  role: "Full-Stack Developer",
+  tagline: "React.js · Node.js · TypeScript · MongoDB",
   location: "Chennai, Tamil Nadu, India",
+  availability: "Immediate Joiner",
+  openTo: ["Chennai", "Bengaluru", "Coimbatore", "Remote"],
   intro:
-    "Full Stack Engineer with 3.8+ years of experience building scalable, high-performance web applications across logistics, telecom, education, and warehouse management domains.",
+    "Full-Stack Developer with 3.8 years of experience building web applications across campaign automation, shipping data pipelines, government service portals and AI-assisted editorial tools — from React interfaces and REST APIs to background jobs, real-time features and AWS integrations.",
+  resumePath: "/resume",
 };
 
-export const aboutText = `Full-Stack Developer with 3.8+ years of experience delivering scalable end-to-end web applications across React.js, TypeScript, Node.js, Express.js, MongoDB, PostgreSQL, and AWS. Proven success building microservices, real-time event-driven systems, high-throughput ETL pipelines, and agentic AI workflows on AWS Bedrock. Recognized for improving application load times by 25% and maintaining 99.9% production uptime.`;
+export const aboutText =
+  "I work across the full stack: React.js and TypeScript interfaces, Node.js and Express.js services, MongoDB and PostgreSQL data layers, BullMQ background jobs and Socket.io real-time updates, with working experience integrating AWS services such as Lambda, API Gateway, S3, Cognito, CloudWatch and Bedrock.";
+
+export const strengths = [
+  {
+    title: "End-to-end delivery",
+    description:
+      "Features taken from React interface through Node.js/Express APIs to MongoDB or SQL databases.",
+  },
+  {
+    title: "Async & real-time systems",
+    description:
+      "Background job processing with BullMQ and Redis, plus live product updates with Socket.io.",
+  },
+  {
+    title: "Data pipelines",
+    description:
+      "Scheduled ETL and ingestion jobs, including DynamoDB modelling with global secondary indexes.",
+  },
+  {
+    title: "AI integration",
+    description:
+      "Claude AI agents on AWS Bedrock AgentCore, with lean payloads and focused prompt design.",
+  },
+  {
+    title: "Testing & teamwork",
+    description:
+      "Unit tests with Jest and Vitest, Agile sprints, and mentoring junior engineers.",
+  },
+  {
+    title: "Secure access",
+    description:
+      "JWT authentication and role-based access control (RBAC) for product workflows.",
+  },
+];
+
+export const stats = [
+  { value: "3.8 years", label: "Full-stack experience" },
+  { value: "50,000+", label: "Monthly shipments processed in Trames pipelines" },
+  { value: "5", label: "Production projects across AI, gov, marketing & logistics" },
+  { value: "2", label: "Awards at Soft Suave Technologies" },
+];
 
 export const skills = [
   {
-    category: "Programming Languages",
-    items: ["JavaScript", "TypeScript", "Node.js"],
+    category: "Core",
+    description: "The stack I build with every day.",
+    items: [
+      "React.js",
+      "JavaScript (ES6+)",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "HTML5",
+      "CSS3",
+    ],
   },
   {
     category: "Frontend",
+    description: "State, data fetching and responsive UI.",
     items: [
-      "HTML",
-      "CSS",
-      "React.js",
       "Redux",
       "React Query",
-      "MUI",
-      "Bootstrap CSS",
       "Tailwind CSS",
+      "Bootstrap",
       "SCSS",
-      "Recharts",
-      "Formik",
-      "React Hook Form",
-      "Electron",
-      "Vite",
+      "React Hooks",
+      "Context API",
+      "Responsive web design",
     ],
   },
   {
     category: "Backend",
+    description: "APIs, auth, queues and real-time features.",
     items: [
-      "Node.js",
-      "Express.js",
-      "REST APIs",
-      "Microservices Architecture",
-      "Authentication & Authorization",
-      "JWT",
-      "OAuth2",
-      "Role-Based Access Control (RBAC)",
+      "JWT authentication",
+      "Role-based access control (RBAC)",
       "Socket.io",
       "BullMQ",
       "Node Cron",
-      "Asynchronous Programming",
-      "Python",
+      "Asynchronous job processing",
     ],
   },
   {
     category: "Databases",
-    items: ["MongoDB", "MySQL", "DynamoDB", "PostgreSQL", "Redis"],
-  },
-  {
-    category: "Cloud & DevOps",
+    description: "Document, SQL and cache layers.",
     items: [
-      "AWS Bedrock",
-      "AWS Bedrock AgentCore",
-      "AWS Cognito",
-      "AWS API Gateway",
-      "AWS Lambda",
-      "AWS S3",
-      "AWS CloudWatch",
-      "Docker",
-      "Docker Desktop",
+      "MongoDB with Mongoose",
+      "PostgreSQL",
+      "MySQL",
+      "Redis",
+      "DynamoDB",
+      "Sequelize (working knowledge)",
     ],
   },
   {
-    category: "Data Processing",
-    items: ["Puppeteer", "Cheerio", "Data Transformation"],
-  },
-  {
-    category: "Project Management",
-    items: ["JIRA", "Redmine", "Monday.com"],
-  },
-  {
-    category: "Version Control",
-    items: ["Git", "GitLab"],
-  },
-  {
-    category: "AI Tools",
-    items: ["Claude AI", "Cursor AI", "Lovable AI", "ChatGPT", "Gemini"],
-  },
-  {
-    category: "Linux & Command Line",
-    items: ["Ubuntu", "Linux Basics", "Bash Scripting", "SSH"],
-  },
-  {
-    category: "Soft Skills",
+    category: "Cloud & AI integration",
+    description: "Integration experience with AWS and Claude AI.",
     items: [
-      "Problem-solving",
-      "Cross-functional Team Collaboration",
-      "Technical Communication",
-      "Agile/Scrum",
-      "Mentoring",
+      "AWS Lambda",
+      "API Gateway",
+      "Amazon S3",
+      "Amazon Cognito",
+      "CloudWatch",
+      "AWS Bedrock",
+      "Claude AI",
+      "Prompt design",
+    ],
+  },
+  {
+    category: "Tools & testing",
+    description: "Delivery, testing and integrations.",
+    items: [
+      "Docker",
+      "Git",
+      "GitLab CI/CD",
+      "Jest",
+      "Vitest",
+      "Puppeteer",
+      "WhatsApp APIs",
     ],
   },
 ];
 
-export const projects = [
+export const projects: Project[] = [
   {
-    id: "project-5",
-    title: "Smart Editorial Operations – AI Newsroom Content Platform",
-    role: "Senior Engineer",
-    period: "March 2026 – May 2026",
+    id: "smart-editorial",
+    title: "Smart Editorial Operations — AI Newsroom Content Platform",
+    company: "Openstellar Global Tech · Client: Presidio",
+    role: "Senior Engineer (Contract)",
+    period: "Mar 2026 – May 2026",
+    categories: ["AI", "Full-Stack", "Frontend"],
     description:
-      "Built end-to-end editorial search and video clipping workflows combining a React.js/TypeScript UI with Claude AI agents on AWS Bedrock AgentCore. Implemented parallel payload execution and lean data contracts to maximize agent throughput and response accuracy.",
+      "Conversational newsroom search, article summarisation and video clip extraction, combining a React/TypeScript interface with Claude AI agents on AWS Bedrock AgentCore.",
+    highlights: [
+      "Designed editorial search and clipping workflows end to end — UI, agent requests and results shown back to editors.",
+      "Kept agent requests lean by pruning redundant payload fields and refining prompt designs.",
+    ],
     tech: [
       "React.js",
       "TypeScript",
-      "Tailwind",
       "AWS Bedrock AgentCore",
       "Strands Framework",
       "Claude AI",
       "Amazon Media Lake",
-      "Python",
     ],
-    github: "",
-    live: "",
   },
   {
-    id: "project-6",
-    title: "GovMod – Government Services Accelerator Platform",
-    role: "Senior Engineer",
+    id: "govmod",
+    title: "GovMod — Government Services Accelerator Platform",
+    company: "Openstellar Global Tech · Client: Presidio",
+    role: "Senior Engineer (Contract)",
     period: "May 2026 – Sep 2026",
+    categories: ["AI", "Frontend", "Full-Stack"],
     description:
-      "Developed mobile-first citizen service workflows in React.js and TypeScript backed by serverless AWS API Gateway, Lambda, and DynamoDB services. Contributed to a reusable plug-in architecture and AWS Bedrock-assisted Admin Portal enabling 80% code reuse across government service verticals.",
+      "Responsive, mobile-first citizen service portals for government workflows including DMV, Tax and Social Services, backed by serverless AWS services.",
+    highlights: [
+      "Contributed to a plug-in-based architecture with reusable modules shared across service verticals.",
+      "Supported an AI-assisted admin portal used to generate service interfaces and connectors.",
+    ],
     tech: [
       "React.js",
       "TypeScript",
-      "Tailwind",
       "AWS Bedrock",
       "Amazon Cognito",
-      "DynamoDB",
       "API Gateway",
       "AWS Lambda",
-      "Python",
+      "DynamoDB",
     ],
-    github: "",
-    live: "",
   },
   {
-    id: "project-1",
-    title: "Digital Marketing & Automation",
-    role: "Full Stack Engineer",
-    period: "Dec 2024 – Dec 2025",
+    id: "campaign-automation",
+    title: "Digital Marketing & Campaign Automation",
+    company: "Soft Suave Technologies",
+    role: "Executive Software Engineer",
+    period: "Dec 2024 – Jan 2026",
+    categories: ["Full-Stack", "Backend", "Frontend"],
     description:
-      "Architected a scalable microservices platform for digital marketing and campaign automation with responsive UIs, robust APIs, and background job processing.",
+      "Campaign automation across the full stack: React/TypeScript interfaces, Node/Express services, queued campaign jobs and real-time product updates.",
+    highlights: [
+      "Redux and React Query for state and data fetching, styled with Tailwind CSS.",
+      "Redis and BullMQ queues handling asynchronous campaign jobs outside the request cycle.",
+      "Socket.io real-time updates, JWT + RBAC security, and WhatsApp APIs for text, image and video messaging.",
+    ],
     tech: [
       "React.js",
-      "Tailwind",
-      "MUI",
+      "TypeScript",
       "Node.js",
-      "MongoDB",
-      "BullMQ",
-      "Node Cron",
-    ],
-    github: "",
-    live: "",
-  },
-  {
-    id: "project-2",
-    title: "College Management System",
-    role: "React JS Developer",
-    period: "Jan 2024 – Jul 2024",
-    description:
-      "Delivered responsive student information system frontends, optimized Redux architecture, and improved initial load time by 38%.",
-    tech: ["React.js", "Redux", "MUI", "Bootstrap", "REST APIs"],
-    github: "",
-    live: "",
-  },
-  {
-    id: "project-3",
-    title: "Shipping Management Platform",
-    role: "Backend Developer",
-    period: "Nov 2022 – Dec 2023 & Aug 2024 – Nov 2024",
-    description:
-      "Engineered data ingestion, web-scraping pipelines, and caching for real-time tracking of 50k+ monthly shipments with improved data accuracy and performance.",
-    tech: [
-      "Node.js",
-      "Puppeteer",
-      "Cheerio",
-      "AWS S3",
-      "Redis",
-      "MongoDB",
-      "Cron",
-    ],
-    github: "",
-    live: "",
-  },
-  {
-    id: "project-4",
-    title: "warehouse management system",
-    role: "Frontend Developer",
-    period: "Oct 2025 – Dec 2025",
-    description:
-      "Accelerated enterprise WMS UI delivery using AI-assisted tools, building responsive React interfaces and complex data tables for large datasets.",
-    tech: [
-      "React.js",
+      "Express.js",
       "Redux",
-      "MUI",
-      "Tailwind",
-      "TanStack Table",
       "React Query",
+      "Tailwind CSS",
+      "MongoDB",
+      "PostgreSQL",
+      "Redis",
+      "BullMQ",
+      "Socket.io",
     ],
-    github: "",
-    live: "",
+  },
+  {
+    id: "trames",
+    title: "Trames — Cloud-Based Shipping Management Platform",
+    company: "Soft Suave Technologies",
+    role: "Executive Software Engineer",
+    period: "Nov 2022 – Dec 2023",
+    categories: ["Backend", "Full-Stack"],
+    description:
+      "Automated ETL pipelines ingesting shipment tracking data for 50,000+ monthly shipments into DynamoDB and MongoDB.",
+    highlights: [
+      "Puppeteer and Node Cron pipelines with DynamoDB global secondary indexes.",
+      "AWS S3 document storage and CloudWatch monitoring for pipeline visibility.",
+      "Redis used alongside the primary databases in the data layer.",
+    ],
+    tech: [
+      "Node.js",
+      "Express.js",
+      "TypeScript",
+      "DynamoDB",
+      "MongoDB",
+      "Redis",
+      "AWS S3",
+      "AWS Lambda",
+      "CloudWatch",
+      "Node Cron",
+      "Puppeteer",
+    ],
+  },
+  {
+    id: "hr-pms",
+    title: "HR Performance Management System",
+    company: "Soft Suave Technologies",
+    role: "Executive Software Engineer",
+    period: "Oct 2022 – Jan 2026",
+    categories: ["Full-Stack", "Frontend"],
+    description:
+      "HR performance management features including automated report generation, built alongside client deployments across React, Node and MongoDB/SQL.",
+    highlights: [
+      "Automated report generation for performance workflows.",
+      "Unit tests with Jest and Vitest; mentored junior engineers in Agile sprints.",
+    ],
+    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "SQL databases", "Jest", "Vitest"],
   },
 ];
 
 export const experience = [
   {
-    title: "Senior Engineer (Client: Presidio)",
+    title: "Senior Engineer (Contract)",
     company: "Openstellar Global Tech & Intelligence Pvt. Ltd.",
+    client: "Client: Presidio",
     period: "Mar 2026 – Sep 2026",
+    location: "Chennai, India",
     details: [
-      "Developed full-stack features with React.js, TypeScript, and AWS Bedrock AgentCore/Strands Framework to power conversational newsroom search, summarization, and video clip extraction.",
-      "Engineered responsive React.js citizen portals and contributed to a plug-in-based platform architecture achieving 80% code reuse across DMV, Tax, and Social Services workflows.",
-      "Improved AI response accuracy and cut inference latency by optimizing prompt designs, pruning redundant payload fields, and applying multithreading in existing Python scripts.",
-      "Supported an AI-assisted Admin Portal built on AWS Bedrock, Amazon Cognito, API Gateway, DynamoDB, and Lambda to auto-generate service UIs and connectors.",
+      "Built full-stack features for conversational newsroom search, article summarisation and video clip extraction with React.js, TypeScript and Claude AI agents on AWS Bedrock AgentCore.",
+      "Developed responsive, mobile-first citizen service portals (DMV, Tax, Social Services) and contributed to a plug-in-based, reusable-module platform architecture.",
+      "Supported an AI-assisted admin portal on AWS Bedrock, Cognito, API Gateway, DynamoDB and Lambda to generate service interfaces and connectors.",
     ],
   },
   {
     title: "Executive Software Engineer",
     company: "Soft Suave Technologies",
+    client: null,
     period: "Oct 2022 – Jan 2026",
+    location: "Chennai, India",
     details: [
-      "Engineered end-to-end web applications using React.js, Node.js, Express.js, and MongoDB/SQL databases, sustaining 99.9% production uptime across client deployments.",
-      "Optimized full-stack performance across database queries, API payloads, and React rendering lifecycles, reducing application load times by 25%.",
-      "Implemented JWT, OAuth2, and RBAC security architectures alongside microservices and asynchronous job queues for scalable enterprise workflows.",
-      "Built an HR Performance Management System (PMS) with automated report generation, authored unit tests in Jest and Vitest, and mentored junior engineers in Agile sprints.",
+      "Delivered campaign automation end to end: React/TypeScript + Redux/React Query frontends, Node/Express services, MongoDB/PostgreSQL, Redis/BullMQ queues and Socket.io real-time updates.",
+      "Built Trames ETL pipelines for 50,000+ monthly shipments using Puppeteer, Node Cron, DynamoDB, MongoDB, S3 and CloudWatch.",
+      "Built HR Performance Management System features with automated reports; wrote Jest/Vitest unit tests and mentored junior engineers in Agile teams.",
     ],
+  },
+];
+
+export const awards = [
+  {
+    title: "Performance Excellence Award",
+    issuer: "Soft Suave Technologies",
+    period: "Q1 2025",
+  },
+  {
+    title: "Prompt Presetter Recognition",
+    issuer: "Soft Suave Technologies · 13th Annual Meet",
+    period: "2025",
   },
 ];
 
 export const education = [
   {
-    degree: "B.E in Mechanical Engineering",
-    institution: "Peri Institute of Technology, Chennai",
+    degree: "B.E. — Mechanical Engineering",
+    institution: "Peri Institute of Technology",
     period: "2018 – 2022",
-  },
-  {
-    degree: "Higher Secondary School Certificate (HSC)",
-    institution: "Vigneshwara Higher Secondary School, Chennai",
-    period: "2016 – 2018",
-  },
-  {
-    degree: "Secondary School Leaving Certificate (SSLC)",
-    institution: "Kavibharathi English High School, Chennai",
-    period: "2015 – 2016",
   },
 ];
 
 export const contact = {
   email: "ipsbalajee@gmail.com",
   phone: "+91 9787260164",
+  phoneHref: "tel:+919787260164",
   linkedin: "https://www.linkedin.com/in/balaji-kanagarasu-b15968239",
   github: "https://github.com/balajee-codex",
   location: "Chennai, Tamil Nadu, India",
