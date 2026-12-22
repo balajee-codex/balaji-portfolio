@@ -20,14 +20,16 @@ GitHub: https://github.com/balajee-codex
   Digital Marketing & Campaign Automation, Trames shipping platform
   (50,000+ monthly shipments) and HR Performance Management System
 - Experience timeline, awards and education
+- Printable résumé page at `/resume` (Print / Save as PDF)
 - Contact section with copy-email and a form that composes an email in the
   visitor's own mail app (no fake backend)
 - Sticky header with scroll progress and active-section highlighting, mobile
   menu, dark/light/system theme, back-to-top, reveal-on-scroll animations that
   respect `prefers-reduced-motion`, skip link and visible focus states
 
-All portfolio content lives in `src/lib/data.ts` and is aligned with the résumé
-in `public/Balaji-Kanagarasu-Resume.pdf`. Update both together.
+All portfolio content lives in `src/lib/data.ts`. The résumé is a printable
+page at `/resume` (Print / Save as PDF in the browser), generated from the
+same data, so the site and résumé never drift.
 
 ## Tech stack
 
@@ -62,5 +64,5 @@ The site is a standard Next.js app and deploys as-is on Vercel:
 2. Vercel builds with `npm run build` and serves `next start` output.
 3. No environment variables are required.
 
-When the résumé changes, replace `public/Balaji-Kanagarasu-Resume.pdf` and
-update `src/lib/data.ts` in the same commit so the site and résumé never drift.
+When the résumé changes, update `src/lib/data.ts`; the home page and the
+printable `/resume` page both read from it.

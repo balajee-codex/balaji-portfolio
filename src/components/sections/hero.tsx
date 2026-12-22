@@ -1,4 +1,4 @@
-import { ArrowDown, Briefcase, Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowDown, Briefcase, FileText, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { contact, heroData, stats } from "@/lib/data";
 
@@ -40,8 +40,8 @@ export function Hero() {
               </a>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <a href={heroData.resumePath} download>
-                <Download aria-hidden="true" /> Download Résumé
+              <a href={heroData.resumePath}>
+                <FileText aria-hidden="true" /> View / Print Résumé
               </a>
             </Button>
             <Button asChild size="lg" variant="outline">

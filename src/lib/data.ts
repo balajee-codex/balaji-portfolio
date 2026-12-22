@@ -21,7 +21,7 @@ export const heroData = {
   openTo: ["Chennai", "Bengaluru", "Coimbatore", "Remote"],
   intro:
     "Full-Stack Developer with 3.8 years of experience building web applications across campaign automation, shipping data pipelines, government service portals and AI-assisted editorial tools — from React interfaces and REST APIs to background jobs, real-time features and AWS integrations.",
-  resumePath: "/Balaji-Kanagarasu-Resume.pdf",
+  resumePath: "/resume",
 };
 
 export const aboutText =

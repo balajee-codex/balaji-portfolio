@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Download, Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { Check, Copy, FileText, Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { SectionHeading, SectionWrapper } from "@/components/section-wrapper";
 import { Button } from "@/components/ui/button";
@@ -51,8 +51,8 @@ export function Contact() {
                 {copied ? "Email copied" : "Copy email"}
               </Button>
               <Button asChild variant="outline">
-                <a href={heroData.resumePath} download>
-                  <Download aria-hidden="true" /> Résumé (PDF)
+                <a href={heroData.resumePath}>
+                  <FileText aria-hidden="true" /> View / Print Résumé
                 </a>
               </Button>
             </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Download, Menu, X } from "lucide-react";
+import { FileText, Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { heroData } from "@/lib/data";
@@ -123,8 +123,8 @@ export function Header() {
 
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <Button asChild size="sm" className="hidden md:inline-flex">
-            <a href={heroData.resumePath} download>
-              <Download aria-hidden="true" /> Résumé
+            <a href={heroData.resumePath}>
+              <FileText aria-hidden="true" /> Résumé
             </a>
           </Button>
           <ThemeToggle />
@@ -165,8 +165,8 @@ export function Header() {
             })}
             <li className="pt-2">
               <Button asChild className="w-full">
-                <a href={heroData.resumePath} download>
-                  <Download aria-hidden="true" /> Download Résumé
+                <a href={heroData.resumePath}>
+                  <FileText aria-hidden="true" /> View / Print Résumé
                 </a>
               </Button>
             </li>

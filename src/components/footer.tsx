@@ -1,4 +1,4 @@
-import { Download, Github, Linkedin, Mail } from "lucide-react";
+import { FileText, Github, Linkedin, Mail } from "lucide-react";
 import { contact, heroData } from "@/lib/data";
 
 export function Footer() {
@@ -7,7 +7,7 @@ export function Footer() {
     { icon: Mail, label: "Email Balaji", href: `mailto:${contact.email}` },
     { icon: Linkedin, label: "Balaji on LinkedIn", href: contact.linkedin, external: true },
     { icon: Github, label: "Balaji on GitHub", href: contact.github, external: true },
-    { icon: Download, label: "Download Balaji's résumé", href: heroData.resumePath, download: true },
+    { icon: FileText, label: "View Balaji's résumé", href: heroData.resumePath },
   ];
 
   return (
@@ -27,7 +27,6 @@ export function Footer() {
                   href={link.href}
                   aria-label={link.label}
                   {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  {...(link.download ? { download: true } : {})}
                   className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
                 >
                   <link.icon className="h-5 w-5" aria-hidden="true" />
