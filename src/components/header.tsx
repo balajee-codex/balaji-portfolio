@@ -1,17 +1,18 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { Download, Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
+import { heroData } from "@/lib/data";
 import { cn } from "@/lib/utils";
-import { Menu, X } from "lucide-react";
-import Link from "next/link";
-import { useEffect, useState } from "react";
 
 const navItems = [
   { name: "About", href: "#about" },
   { name: "Skills", href: "#skills" },
   { name: "Projects", href: "#projects" },
   { name: "Experience", href: "#experience" },
+  { name: "Awards", href: "#awards" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -19,139 +20,158 @@ export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 10);
+    let ticking = false;
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0);
+      setScrolled(window.scrollY > 8);
+      ticking = false;
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
         });
       },
-      { rootMargin: "-50% 0px -50% 0px" },
+      { rootMargin: "-40% 0px -55% 0px" },
     );
-
-    const sections = document.querySelectorAll("section[id]");
-    sections.forEach((section) => observer.observe(section));
-
+    document.querySelectorAll("section[id]").forEach((s) => observer.observe(s));
     return () => observer.disconnect();
   }, []);
 
-  // Handle section navigation
-  const handleNavigation = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string,
-  ) => {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const go = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    const id = href.slice(1);
+    const target = document.getElementById(id);
+    if (!target) return;
     e.preventDefault();
-
-    const sectionId = href.substring(1);
-    const targetSection = document.getElementById(sectionId);
-
-    if (!targetSection) return;
-
-    // Scroll to section every time, even if hash is unchanged
-    targetSection.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-
-    // Update URL without triggering navigation
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     window.history.replaceState(null, "", href);
-
-    // Update active section immediately
-    setActiveSection(sectionId);
-
-    // Close mobile menu
+    setActiveSection(id);
     setIsOpen(false);
   };
 
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 w-full transition-all duration-300",
-        scrolled
-          ? "bg-background/80 shadow-md backdrop-blur-sm"
-          : "bg-transparent",
+        "sticky top-0 z-50 w-full border-b backdrop-blur-md transition-shadow",
+        scrolled ? "border-border bg-background/90 shadow-sm" : "border-transparent bg-background/70",
       )}
     >
-      <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-0.5 origin-left bg-primary transition-[width] duration-150"
+        style={{ width: `${progress}%` }}
+      />
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+        <a href="#top" onClick={(e) => go(e, "#top")} className="flex min-w-0 items-center gap-3" aria-label="Balaji Kanagarasu — back to top">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary font-headline text-sm font-bold text-primary-foreground">
             BK
-          </div>
-          <div className="hidden sm:flex flex-col text-sm">
-            <span className="font-bold font-headline text-foreground">
-              Balaji Kanagarasu
-            </span>
-            <span className="text-xs text-muted-foreground">
-              Full Stack Engineer
-            </span>
-          </div>
-        </Link>
-        <div className="flex items-center gap-2">
-          <nav className="hidden items-center gap-6 md:flex">
-            {navItems.map((item) => (
+          </span>
+          <span className="hidden min-w-0 flex-col leading-tight sm:flex">
+            <span className="truncate font-headline text-sm font-bold">Balaji Kanagarasu</span>
+            <span className="truncate text-xs text-muted-foreground">Full-Stack Developer · Immediate Joiner</span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+          {navItems.map((item) => {
+            const active = activeSection === item.href.slice(1);
+            return (
               <a
                 key={item.name}
                 href={item.href}
-                onClick={(e) => handleNavigation(e, item.href)}
+                onClick={(e) => go(e, item.href)}
+                aria-current={active ? "true" : undefined}
                 className={cn(
-                  "text-sm font-medium transition-colors hover:text-primary",
-                  activeSection === item.href.substring(1)
-                    ? "text-primary"
-                    : "text-muted-foreground",
+                  "rounded-full px-3 py-2 text-sm font-medium transition-colors hover:bg-muted hover:text-foreground",
+                  active ? "bg-primary/10 text-primary" : "text-muted-foreground",
                 )}
               >
                 {item.name}
               </a>
-            ))}
-          </nav>
+            );
+          })}
+        </nav>
+
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <Button asChild size="sm" className="hidden md:inline-flex">
+            <a href={heroData.resumePath} download>
+              <Download aria-hidden="true" /> Résumé
+            </a>
+          </Button>
           <ThemeToggle />
-          <div className="md:hidden">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setIsOpen(!isOpen)}
-            >
-              {isOpen ? (
-                <X className="h-6 w-6" />
-              ) : (
-                <Menu className="h-6 w-6" />
-              )}
-              <span className="sr-only">Toggle menu</span>
-            </Button>
-          </div>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="lg:hidden"
+            aria-expanded={isOpen}
+            aria-controls="mobile-nav"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            onClick={() => setIsOpen((v) => !v)}
+          >
+            {isOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </Button>
         </div>
       </div>
+
       {isOpen && (
-        <div className="md:hidden bg-background/95">
-          <nav className="flex flex-col gap-4 p-4">
-            {navItems.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                onClick={(e) => handleNavigation(e, item.href)}
-                className={cn(
-                  "text-sm font-medium transition-colors hover:text-primary",
-                  activeSection === item.href.substring(1)
-                    ? "text-primary"
-                    : "text-muted-foreground",
-                )}
-              >
-                {item.name}
-              </a>
-            ))}
-          </nav>
-        </div>
+        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-border bg-background px-4 py-3 lg:hidden">
+          <ul className="grid gap-1">
+            {navItems.map((item) => {
+              const active = activeSection === item.href.slice(1);
+              return (
+                <li key={item.name}>
+                  <a
+                    href={item.href}
+                    onClick={(e) => go(e, item.href)}
+                    aria-current={active ? "true" : undefined}
+                    className={cn(
+                      "block rounded-lg px-3 py-3 text-base font-medium",
+                      active ? "bg-primary/10 text-primary" : "text-foreground hover:bg-muted",
+                    )}
+                  >
+                    {item.name}
+                  </a>
+                </li>
+              );
+            })}
+            <li className="pt-2">
+              <Button asChild className="w-full">
+                <a href={heroData.resumePath} download>
+                  <Download aria-hidden="true" /> Download Résumé
+                </a>
+              </Button>
+            </li>
+          </ul>
+        </nav>
       )}
     </header>
   );
