@@ -49,9 +49,14 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
           rel="stylesheet"
         />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{if(!localStorage.getItem("theme")){var ua=navigator.userAgent||"";var plat=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||"";var apple=/iPhone|iPad|iPod/.test(ua)||/Mac/.test(plat)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);if(apple)localStorage.setItem("theme","glass");}}catch(e){}})();`,
+          }}
+        />
       </head>
       <body className="font-body antialiased">
-        <ThemeProvider attribute="class" defaultTheme="neon-rose" enableSystem disableTransitionOnChange themes={["light", "dark", "neon-rose", "aubergine", "mocha"]}>
+        <ThemeProvider attribute="class" defaultTheme="neon-rose" enableSystem disableTransitionOnChange themes={["light", "dark", "neon-rose", "aubergine", "mocha", "glass"]}>
           {children}
         </ThemeProvider>
       </body>
