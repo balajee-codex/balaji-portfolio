@@ -26,6 +26,11 @@ const PALETTES = [
     swatches: ["#3A0F24", "#DDE2E8", "#EAA600"],
   },
   {
+    value: "glass",
+    label: "Glass",
+    swatches: ["#DCE9F7", "#FFFFFF", "#FF2052"],
+  },
+  {
     value: "mocha",
     label: "Mocha Lavender",
     swatches: ["#6F4E37", "#E5E4E2", "#E6E0F0"],
