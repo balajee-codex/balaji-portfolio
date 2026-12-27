@@ -51,7 +51,7 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+        <ThemeProvider attribute="class" defaultTheme="neon-rose" enableSystem disableTransitionOnChange themes={["light", "dark", "neon-rose", "aubergine", "mocha"]}>
           {children}
         </ThemeProvider>
       </body>
